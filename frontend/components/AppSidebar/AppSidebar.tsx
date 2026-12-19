@@ -1,4 +1,5 @@
 "use client";
+
 import {
   Sidebar,
   SidebarContent,
@@ -28,11 +29,7 @@ import { ThemeButton } from "../Buttons";
 import { links, treats } from ".";
 
 export function AppSidebar() {
-  const { open, setOpen, setOpenMobile, isMobile } = useSidebar();
-
-  const onClick = () => {
-    setOpen(!open);
-  };
+  const { open, setOpenMobile, isMobile, toggleSidebar } = useSidebar();
 
   const onMobileClick: MouseEventHandler<HTMLAnchorElement> = e => {
     e.stopPropagation();
@@ -43,7 +40,7 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className="cursor-pointer" collapsible="icon" onClick={onClick}>
+    <Sidebar className="cursor-pointer" collapsible="icon">
       <SidebarHeader className={cn("text-center", open && "pt-4")}>
         <Image
           className="mx-auto rounded-full"
@@ -51,7 +48,8 @@ export function AppSidebar() {
           alt="Antono Arioli"
           width={100}
           height={100}
-          priority
+          onClick={toggleSidebar}
+          preload
         />
 
         {open && (
