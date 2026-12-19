@@ -26,7 +26,10 @@ function CopPage() {
         utilizzata anche per disturbi dell&apos;umore, ansia e insonnia.
       </p>
 
-      <Instagram className="mx-auto mb-8" href="/tv/CLB4NGoqbW0" />
+      <Instagram
+        className="mx-auto mb-8"
+        href="/reel/C-9hpOQo54d/?knvt=MWY4OTJmNTU1MHp3bA=="
+      />
     </>
   );
 }
